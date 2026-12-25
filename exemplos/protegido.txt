@@ -1,0 +1,14 @@
+CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE FOLHA DE PAGAMENTO
+
+CLÁUSULA 1ª - DO OBJETO
+A Contratada, Folha Fácil Serviços Ltda., processará a folha de pagamento dos empregados da Contratante, Padaria Estrela Fictícia Ltda.
+
+CLÁUSULA 2ª - DA PROTEÇÃO DE DADOS
+2.1. A Contratada tratará os dados pessoais dos empregados exclusivamente para calcular salários, encargos e benefícios, seguindo as instruções da Contratante.
+2.2. É vedado à Contratada compartilhar os dados pessoais com terceiros sem autorização prévia e por escrito da Contratante, salvo por determinação legal.
+2.3. Os dados pessoais serão eliminados em até 30 (trinta) dias após o término do contrato, ressalvadas as hipóteses de guarda obrigatória por lei.
+2.4. A Contratada ajudará a Contratante a atender os pedidos dos titulares previstos no art. 18 da LGPD, como acesso, correção e eliminação, pelo e-mail privacidade@folhafacil.example.
+
+CLÁUSULA 3ª - DA RESPONSABILIDADE
+3.1. A Contratada avisará a Contratante sobre qualquer incidente de segurança em até 48 horas.
+3.2. A parte que descumprir as obrigações sobre dados pessoais pagará multa de 10% do valor anual do contrato, além de perdas e danos.

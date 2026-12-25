@@ -1,0 +1,280 @@
+:root {
+  --tinta: #17294a;
+  --tinta-suave: #4b5b78;
+  --mesa: #dfe7ee;
+  --papel: #ffffff;
+  --linha: #b9c7d6;
+  --verde: #b5ebb0;
+  --amarelo: #ffe66b;
+  --vermelho: #ffb3b8;
+  color: var(--tinta);
+  background: var(--mesa);
+  font: 1.0625rem/1.5 'Atkinson Hyperlegible Next', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+h1 {
+  max-width: 20ch;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+header p {
+  max-width: 62ch;
+  margin: 0 0 2rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+h2:focus {
+  outline: none;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.folha {
+  padding: 1.25rem 2rem 2rem;
+  background: var(--papel);
+  border-top: 6px solid var(--tinta);
+}
+
+.folha-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.contrato {
+  width: 100%;
+  font: 1.0625rem/1.75 'Literata', serif;
+  color: inherit;
+}
+
+textarea.contrato {
+  display: block;
+  height: 20rem;
+  padding: 1rem;
+  border: 1px solid var(--tinta-suave);
+  border-radius: 0;
+  background: var(--papel);
+  resize: vertical;
+}
+
+textarea::placeholder {
+  color: var(--tinta-suave);
+}
+
+div.contrato {
+  max-height: 38rem;
+  overflow: auto;
+  padding-right: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+mark {
+  padding: 0.15em 0.1em;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+mark.verde {
+  background: var(--verde);
+}
+
+mark.amarelo {
+  background: var(--amarelo);
+}
+
+mark.vermelho {
+  background: var(--vermelho);
+}
+
+.contrato mark {
+  cursor: pointer;
+}
+
+.contrato mark[data-ativo='true'] {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.discreto {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.discreto:hover {
+  text-decoration-thickness: 2px;
+}
+
+.principal {
+  flex: none;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+}
+
+.principal:disabled {
+  background: var(--tinta-suave);
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid #2f6fde;
+  outline-offset: 2px;
+}
+
+.envio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.envio p {
+  flex: 1 1 16rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.erro {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--vermelho);
+}
+
+aside {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.perguntas,
+.achados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perguntas li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.achados li {
+  border-top: 1px solid var(--linha);
+}
+
+.achados button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+}
+
+.achados button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.achados mark {
+  flex: none;
+  align-self: start;
+  padding: 0 0.5em;
+  font-weight: 400;
+}
+
+.detalhe {
+  padding-bottom: 1rem;
+}
+
+.detalhe p {
+  margin: 0 0 0.6rem;
+}
+
+.base,
+.aviso {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.aviso {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--linha);
+}
+
+@media (max-width: 56rem) {
+  #root {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .folha {
+    padding: 1rem;
+  }
+
+  aside {
+    position: static;
+  }
+
+  main:has(.achados) aside {
+    order: -1;
+  }
+}
