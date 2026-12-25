@@ -39,6 +39,13 @@ npm install
 npm run dev
 ```
 
+Ou tudo junto com Docker, em http://localhost:8080:
+
+```bash
+docker build -t analisador .
+docker run -p 8080:8080 analisador
+```
+
 Testes: `mvn test` no `backend` e `npm test` no `frontend`.
 
 ## Como funciona
@@ -56,6 +63,7 @@ frontend (React) ── POST /api/analises ──> web ──> dominio <── r
 - **Regras antes de IA.** O resultado é previsível, testável e gratuito, e serve de referência para avaliar a IA depois.
 - **Proibição não é risco.** "É vedado compartilhar sem autorização" protege o titular, mesmo citando uma prática arriscada. As regras tratam essa diferença.
 - **A API devolve posições, não só texto.** Assim a tela grifa o contrato original sem procurar as frases de novo.
+- **Um serviço só.** Em produção, o Spring Boot entrega a tela e a API no mesmo endereço, sem CORS. O `Dockerfile` monta tudo e o `render.yaml` publica no Render.
 - **Privacidade.** O arquivo é lido no navegador e só o texto vai para a API, que não salva nem registra em log.
 
 ## Limites
@@ -66,4 +74,3 @@ A análise procura palavras e expressões. Ela pode errar com redações incomun
 
 - [ ] Explicação das cláusulas com IA, com a chave guardada só no back-end
 - [ ] Leitura de documentos escaneados (OCR)
-- [ ] Publicação com link para testar
