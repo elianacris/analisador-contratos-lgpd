@@ -1,6 +1,6 @@
 # Analisador de contratos LGPD
 
-Cole um contrato e veja se ele cobre cinco pontos importantes da Lei Geral de Proteção de Dados. As cláusulas encontradas aparecem grifadas, com uma explicação e uma sugestão de ajuste.
+Anexe um contrato em PDF, Word ou TXT, ou cole o texto, e veja se ele cobre cinco pontos importantes da Lei Geral de Proteção de Dados. As cláusulas encontradas aparecem grifadas, com uma explicação e uma sugestão de ajuste.
 
 ![Contrato com cláusulas grifadas e a lista de pontos ao lado](docs/tela.png)
 
@@ -56,14 +56,14 @@ frontend (React) ── POST /api/analises ──> web ──> dominio <── r
 - **Regras antes de IA.** O resultado é previsível, testável e gratuito, e serve de referência para avaliar a IA depois.
 - **Proibição não é risco.** "É vedado compartilhar sem autorização" protege o titular, mesmo citando uma prática arriscada. As regras tratam essa diferença.
 - **A API devolve posições, não só texto.** Assim a tela grifa o contrato original sem procurar as frases de novo.
-- **Privacidade.** O contrato não é salvo nem vai para log.
+- **Privacidade.** O arquivo é lido no navegador e só o texto vai para a API, que não salva nem registra em log.
 
 ## Limites
 
-A análise procura palavras e expressões. Ela pode errar com redações incomuns e não entende o contexto como uma pessoa. **Não substitui a leitura de um advogado.** Os contratos da pasta `exemplos` são fictícios.
+A análise procura palavras e expressões. Ela pode errar com redações incomuns e não entende o contexto como uma pessoa. **Não substitui a leitura de um advogado.** PDF escaneado não funciona, porque é só imagem. Os contratos da pasta `exemplos` são fictícios.
 
 ## Próximos passos
 
 - [ ] Explicação das cláusulas com IA, com a chave guardada só no back-end
-- [ ] Leitura de PDF e DOCX
+- [ ] Leitura de documentos escaneados (OCR)
 - [ ] Publicação com link para testar
