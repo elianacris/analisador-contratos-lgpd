@@ -38,3 +38,20 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t analisador .
+      - name: Ligar com a memória do plano gratuito e testar
+        run: |
+          docker run -d --name analisador --memory 512m -e PORT=10000 -p 10000:10000 analisador
+          for i in $(seq 60); do curl -fs localhost:10000/ -o pagina.html && break; sleep 2; done
+          grep -q 'id="root"' pagina.html
+          jq -Rs '{texto: .}' exemplos/arriscado.txt \
+            | curl -fs localhost:10000/api/analises -H 'Content-Type: application/json' -d @- \
+            | tee /dev/stderr | jq -e '.vermelhos == 5'
+          docker stats --no-stream analisador
+      - if: always()
+        run: docker logs analisador

@@ -83,9 +83,56 @@ label {
   color: inherit;
 }
 
+.anexo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 2px dashed var(--linha);
+}
+
+.anexo[data-arrastando='true'] {
+  border-color: var(--tinta);
+  background: var(--mesa);
+}
+
+.anexo p {
+  flex: 1 1 14rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.escolher {
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--tinta);
+  cursor: pointer;
+}
+
+.escolher:hover {
+  background: var(--mesa);
+}
+
+.escolher:focus-within {
+  outline: 3px solid #2f6fde;
+  outline-offset: 2px;
+}
+
+.escolher input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
 textarea.contrato {
   display: block;
-  height: 20rem;
+  height: 16rem;
   padding: 1rem;
   border: 1px solid var(--tinta-suave);
   border-radius: 0;

@@ -41,6 +41,7 @@ class AnalisadorDeContratosTest {
             "PRAZO | VERDE | Os dados pessoais serão mantidos por 5 (cinco) anos.",
             "PRAZO | VERDE | A Beta não poderá armazenar dados pessoais por prazo indeterminado e deverá eliminar tudo ao final do contrato.",
             "PRAZO | VERMELHO | Os dados pessoais serão usados exclusivamente para cobrança.",
+            "PRAZO | VERMELHO | Os dados\u00a0pessoais ficam armazenados por prazo\u00a0indeterminado.",
             "COMPARTILHAMENTO | VERDE | A Beta não compartilhará os dados pessoais com terceiros.",
             "COMPARTILHAMENTO | VERMELHO | Não será necessária autorização para compartilhar os dados pessoais com terceiros.",
             "COMPARTILHAMENTO | VERMELHO | O cliente não poderá se opor ao compartilhamento dos dados pessoais.",

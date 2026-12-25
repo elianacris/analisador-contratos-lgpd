@@ -62,10 +62,10 @@ public final class Contrato {
     }
 
     private static void adicionar(List<Frase> frases, String texto, String normalizado, int inicio, int fim) {
-        while (inicio < fim && Character.isWhitespace(texto.charAt(inicio))) {
+        while (inicio < fim && Character.isWhitespace(normalizado.charAt(inicio))) {
             inicio++;
         }
-        while (fim > inicio && Character.isWhitespace(texto.charAt(fim - 1))) {
+        while (fim > inicio && Character.isWhitespace(normalizado.charAt(fim - 1))) {
             fim--;
         }
         if (inicio < fim) {
@@ -77,11 +77,16 @@ public final class Contrato {
     static String normalizar(String texto) {
         StringBuilder saida = new StringBuilder(texto.length());
         for (char c : texto.toCharArray()) {
-            char base = c < 128 || Character.isSurrogate(c)
-                    ? c
-                    : Normalizer.normalize(String.valueOf(c), Normalizer.Form.NFD).charAt(0);
-            saida.append(Character.toLowerCase(base));
+            saida.append(Character.toLowerCase(simplificar(c)));
         }
         return saida.toString();
+    }
+
+    private static char simplificar(char c) {
+        if (c < 128 || Character.isSurrogate(c)) {
+            return c;
+        }
+        // O Word usa espaços especiais, que as buscas não reconheceriam.
+        return Character.isSpaceChar(c) ? ' ' : Normalizer.normalize(String.valueOf(c), Normalizer.Form.NFD).charAt(0);
     }
 }

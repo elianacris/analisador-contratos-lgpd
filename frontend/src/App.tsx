@@ -1,8 +1,9 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type DragEvent, type FormEvent } from 'react'
 import arriscado from '../../exemplos/arriscado.txt?raw'
 import comLacunas from '../../exemplos/com-lacunas.txt?raw'
 import protegido from '../../exemplos/protegido.txt?raw'
 import { analisarContrato, type Analise, type Situacao } from './api'
+import { FORMATOS, lerArquivo } from './arquivo'
 import { grifar } from './grifos'
 
 const EXEMPLOS = [
@@ -31,8 +32,37 @@ export function App() {
   const [aberto, setAberto] = useState<string | null>(null)
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
+  const [anexo, setAnexo] = useState('')
+  const [lendo, setLendo] = useState(false)
+  const [arrastando, setArrastando] = useState(false)
   const folha = useRef<HTMLDivElement>(null)
   const resultado = useRef<HTMLHeadingElement>(null)
+
+  async function anexar(arquivo: File | undefined) {
+    if (!arquivo) return
+    setErro('')
+    setLendo(true)
+    try {
+      setTexto(await lerArquivo(arquivo))
+      setAnexo(arquivo.name)
+    } catch (falha) {
+      setErro((falha as Error).message)
+    } finally {
+      setLendo(false)
+    }
+  }
+
+  function soltar(evento: DragEvent) {
+    evento.preventDefault()
+    setArrastando(false)
+    void anexar(evento.dataTransfer.files[0])
+  }
+
+  function usarExemplo(exemplo: string) {
+    setTexto(exemplo)
+    setAnexo('')
+    setErro('')
+  }
 
   async function enviar(evento: FormEvent) {
     evento.preventDefault()
@@ -63,7 +93,7 @@ export function App() {
       <header>
         <h1>Este contrato cuida bem dos dados pessoais?</h1>
         <p>
-          Cole o texto e veja se ele cobre cinco pontos da LGPD. As cláusulas encontradas aparecem grifadas, com uma
+          Anexe o arquivo ou cole o texto e veja se ele cobre cinco pontos da LGPD. As cláusulas encontradas aparecem grifadas, com uma
           sugestão do que ajustar.
         </p>
       </header>
@@ -99,10 +129,36 @@ export function App() {
             <div className="folha-acoes">
               <span>Exemplos fictícios:</span>
               {EXEMPLOS.map((exemplo) => (
-                <button key={exemplo.nome} type="button" className="discreto" onClick={() => setTexto(exemplo.texto)}>
+                <button key={exemplo.nome} type="button" className="discreto" onClick={() => usarExemplo(exemplo.texto)}>
                   {exemplo.nome}
                 </button>
               ))}
+            </div>
+            <div
+              className="anexo"
+              data-arrastando={arrastando}
+              onDragOver={(evento) => {
+                evento.preventDefault()
+                setArrastando(true)
+              }}
+              onDragLeave={() => setArrastando(false)}
+              onDrop={soltar}
+            >
+              <label className="escolher">
+                {lendo ? 'Lendo o arquivo…' : 'Anexar contrato'}
+                <input
+                  type="file"
+                  accept={FORMATOS}
+                  disabled={lendo}
+                  onChange={(evento) => {
+                    void anexar(evento.target.files?.[0])
+                    evento.target.value = ''
+                  }}
+                />
+              </label>
+              <p role="status">
+                {anexo ? `${anexo} carregado. Confira o texto antes de analisar.` : 'PDF, Word ou TXT. Você também pode arrastar o arquivo até aqui.'}
+              </p>
             </div>
             <label htmlFor="contrato">Texto do contrato</label>
             <textarea
@@ -110,7 +166,7 @@ export function App() {
               className="contrato"
               value={texto}
               onChange={(evento) => setTexto(evento.target.value)}
-              placeholder="Cole aqui as cláusulas do contrato."
+              placeholder="O texto do arquivo aparece aqui. Se preferir, cole as cláusulas."
               aria-describedby="privacidade"
             />
             {erro && (
